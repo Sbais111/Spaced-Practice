@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCE PE Spaced Practice</title>
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --sky: #0ea5e9;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #dbe4f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(145deg, #eff6ff, #f8fafc 55%, #eef2ff);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .wrapper {
+      width: min(1250px, calc(100% - 32px));
+      margin: auto;
+      padding: 24px 0 50px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: white;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+    }
+
+    .brand h1 {
+      margin-bottom: 3px;
+      font-size: 1.1rem;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 18px 45px rgba(30, 64, 175, 0.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 28px;
+      padding: 32px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+    }
+
+    .hero h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .level-panel {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 22px;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #eff6ff, #eef2ff);
+    }
+
+    .level-badge {
+      width: 100px;
+      height: 100px;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      box-shadow: inset 0 0 0 9px rgba(255, 255, 255, 0.9);
+    }
+
+    .level-badge span {
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .level-badge strong {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .level-details {
+      flex: 1;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress {
+      height: 10px;
+      margin: 10px 0;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #dbeafe;
+    }
+
+    .progress div {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .stat .icon {
+      font-size: 1.7rem;
+    }
+
+    .stat strong,
+    .stat small {
+      display: block;
+    }
+
+    .stat strong {
+      font-size: 1.55rem;
+    }
+
+    .stat small {
+      color: var(--muted);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(310px, 0.8fr);
+      gap: 18px;
+    }
+
+    .section {
+      padding: 24px;
+    }
+
+    .section + .section {
+      margin-top: 18px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #dbeafe;
+    }
+
+    .queue,
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card,
+    .topic-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .review-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      background: var(--blue);
+    }
+
+    .review-card h3,
+    .topic-card h3 {
+      margin: 12px 0 5px;
+    }
+
+    .review-card p,
+    .topic-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .review-stage {
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .due {
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .overdue {
+      color: var(--red);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .reward {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .button {
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 850;
+    }
+
+    .button-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    }
+
+    .button-secondary {
+      color: #28386f;
+      border: 1px solid #dbe4ff;
+      background: #eef2ff;
+    }
+
+    .button-danger {
+      color: #b91c1c;
+      background: #fee2e2;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      color: var(--ink);
+      background: white;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .timeline-step {
+      padding: 8px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      background: #f1f5f9;
+    }
+
+    .timeline-step.completed {
+      color: #047857;
+      background: #dcfce7;
+    }
+
+    .timeline-step.current {
+      color: #b45309;
+      background: #fef3c7;
+    }
+
+    .empty {
+      padding: 26px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 2.2rem;
+    }
+
+    .badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+      opacity: 0.38;
+      background: #f8fafc;
+    }
+
+    .badge.earned {
+      opacity: 1;
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .badge span {
+      display: block;
+      font-size: 1.6rem;
+    }
+
+    .badge strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.74rem;
+    }
+
+    dialog {
+      width: min(620px, calc(100% - 24px));
+      padding: 0;
+      border: 0;
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.28);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.62);
+    }
+
+    .dialog-content {
+      padding: 28px;
+    }
+
+    .prompt-box {
+      padding: 17px;
+      margin: 18px 0;
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      background: #eff6ff;
+    }
+
+    .prompt-box strong {
+      color: var(--blue);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      z-index: 20;
+      padding: 13px 18px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 800;
+      opacity: 0;
+      background: var(--navy);
+      transform: translate(-50%, 120px);
+      transition: 0.3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrapper {
+        width: min(100% - 20px, 1250px);
+        padding-top: 14px;
+      }
+
+      .hero,
+      .section {
+        padding: 20px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .level-panel {
+        align-items: flex-start;
+      }
+
+      .section-heading {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">PE</div>
+
+        <div>
+          <h1>VCE PE Spaced Practice</h1>
+          <p>Learn it. Retrieve it. Remember it.</p>
+        </div>
+      </div>
+
+      <button id="exportButton" class="button button-secondary">
+        Export backup
+      </button>
+    </header>
+
+    <section class="hero card">
+      <div>
+        <span class="eyebrow">SPACED + RETRIEVAL PRACTICE</span>
+
+        <h2>Build stronger VCE PE memory over time.</h2>
+
+        <p>
+          Log a topic when you learn it. The app schedules reviews after
+          2 days, 7 days and 30 days, then awards points whenever retrieval
+          practice is completed.
+        </p>
+      </div>
+
+      <div class="level-panel">
+        <div class="level-badge">
+          <span>LEVEL</span>
+          <strong id="levelValue">1</strong>
+        </div>
+
+        <div class="level-details">
+          <div class="row">
+            <strong id="xpLabel">0 / 100 XP</strong>
+            <span id="pointsLabel">0 points</span>
+          </div>
+
+          <div class="progress">
+            <div id="xpBar"></div>
+          </div>
+
+          <small id="levelMessage">100 XP until Level 2</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat card">
+        <span class="icon">🔥</span>
+
+        <div>
+          <strong id="streakStat">0</strong>
+          <small>day streak</small>
+        </div>
+      </article>
+
+      <article class="stat card">
+        <span class="icon">✅</span>
+
+        <div>
+          <strong id="reviewsStat">0</strong>
+          <small>reviews</small>
+        </div>
+      </article>
+
+      <article class="stat card">
+        <span class="icon">📚</span>
+
+        <div>
+          <strong id="topicsStat">0</strong>
+          <small>topics</small>
+        </div>
+      </article>
+
+      <article class="stat card">
+        <span class="icon">🏆</span>
+
+        <div>
+          <strong id="badgesStat">0</strong>
+          <small>badges</small>
+        </div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <div>
+        <section class="card section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">TODAY</span>
+              <h2>Retrieval practice queue</h2>
+            </div>
+
+            <span id="duePill" class="pill">0 due</span>
+          </div>
+
+          <div id="reviewQueue" class="queue"></div>
+
+          <div id="emptyQueue" class="empty">
+            <div class="empty-icon">🎯</div>
+            <h3>You are up to date.</h3>
+            <p>Add new learning or return when a review becomes due.</p>
+          </div>
+        </section>
+
+        <section class="card section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR CONTENT</span>
+              <h2>Learning log</h2>
+            </div>
+          </div>
+
+          <div id="topicList" class="topic-list"></div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card section">
+          <span class="eyebrow">ADD NEW LEARNING</span>
+          <h2>Log a topic</h2>
+
+          <form id="topicForm">
+            <label>
+              Unit
+
+              <select id="unit">
+                <option>Unit 1</option>
+                <option>Unit 2</option>
+                <option selected>Unit 3</option>
+                <option>Unit 4</option>
+              </select>
+            </label>
+
+            <label>
+              Area of Study
+
+              <input
+                id="area"
+                required
+                maxlength="100"
+                placeholder="e.g. Energy systems"
+              >
+            </label>
+
+            <label>
+              Content learned
+
+              <input
+                id="topic"
+                required
+                maxlength="150"
+                placeholder="e.g. ATP-PC rate and yield"
+              >
+            </label>
+
+            <label>
+              Date learned
+
+              <input id="learnedDate" required type="date">
+            </label>
+
+            <label>
+              Retrieval prompt
+
+              <textarea
+                id="prompt"
+                rows="4"
+                maxlength="400"
+                placeholder="e.g. Explain the fuel, rate, yield and limitations without using notes."
+              ></textarea>
+            </label>
+
+            <button class="button button-primary full-width" type="submit">
+              Add to review plan
+            </button>
+          </form>
+        </section>
+
+        <section class="card section">
+          <span class="eyebrow">ACHIEVEMENTS</span>
+          <h2>Badge cabinet</h2>
+
+          <div id="badgeGrid" class="badges"></div>
+        </section>
+
+        <section class="card section">
+          <span class="eyebrow">DATA</span>
+          <h2>Manage progress</h2>
+
+          <button
+            id="importButton"
+            class="button button-secondary full-width"
+          >
+            Import backup
+          </button>
+
+          <input
+            id="importFile"
+            type="file"
+            accept="application/json"
+            hidden
+          >
+
+          <button
+            id="resetButton"
+            class="button button-danger full-width"
+            style="margin-top: 10px;"
+          >
+            Reset all data
+          </button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="reviewDialog">
+    <div class="dialog-content">
+      <span id="dialogStage" class="eyebrow"></span>
+
+      <h2 id="dialogTopic"></h2>
+
+      <p>
+        Close your notes. Answer aloud or on paper before checking.
+      </p>
+
+      <div class="prompt-box">
+        <strong>RETRIEVAL PROMPT</strong>
+        <p id="dialogPrompt"></p>
+      </div>
+
+      <label>
+        Confidence before checking
+
+        <input
+          id="confidence"
+          type="range"
+          min="1"
+          max="5"
+          value="3"
+        >
+
+        <span id="confidenceText">3 / 5</span>
+      </label>
+
+      <label style="margin-top: 14px;">
+        What did you forget or correct?
+
+        <textarea
+          id="reflection"
+          rows="3"
+          maxlength="400"
+        ></textarea>
+      </label>
+
+      <div class="dialog-actions">
+        <button id="cancelReview" class="button button-secondary">
+          Not yet
+        </button>
+
+        <button id="completeReview" class="button button-primary">
+          Complete review
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "vce-pe-spaced-practice-v1";
+
+    const REVIEW_STAGES = [
+      {
+        days: 2,
+        label: "2-day review",
+        points: 20
+      },
+      {
+        days: 7,
+        label: "7-day review",
+        points: 35
+      },
+      {
+        days: 30,
+        label: "30-day review",
+        points: 60
+      }
+    ];
+
+    const BADGES = [
+      {
+        icon: "🌟",
+        name: "First Review",
+        test: state => state.totalReviews >= 1
+      },
+      {
+        icon: "🧠",
+        name: "Memory Builder",
+        test: state => state.totalReviews >= 5
+      },
+      {
+        icon: "🏅",
+        name: "10 Reviews",
+        test: state => state.totalReviews >= 10
+      },
+      {
+        icon: "🔥",
+        name: "3-Day Streak",
+        test: state => state.streak >= 3
+      },
+      {
+        icon: "⚡",
+        name: "7-Day Streak",
+        test: state => state.streak >= 7
+      },
+      {
+        icon: "🏆",
+        name: "Topic Master",
+        test: state =>
+          state.topics.some(topic => topic.reviews.length === 3)
+      }
+    ];
+
+    let state = loadState();
+    let activeTopicId = null;
+
+    const element = id => document.getElementById(id);
+
+    function createEmptyState() {
+      return {
+        topics: [],
+        points: 0,
+        totalReviews: 0,
+        streak: 0,
+        lastReviewDate: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const savedState = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedState) {
+          return createEmptyState();
+        }
+
+        return JSON.parse(savedState);
+      } catch (error) {
+        return createEmptyState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getToday() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function addDays(dateString, numberOfDays) {
+      const date = new Date(dateString + "T12:00:00");
+
+      date.setDate(date.getDate() + numberOfDays);
+
+      return date.toISOString().slice(0, 10);
+    }
+
+    function daysBetween(firstDate, secondDate) {
+      const first = new Date(firstDate + "T12:00:00");
+      const second = new Date(secondDate + "T12:00:00");
+
+      return Math.round((second - first) / 86400000);
+    }
+
+    function formatDate(dateString) {
+      return new Intl.DateTimeFormat("en-AU", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(new Date(dateString + "T12:00:00"));
+    }
+
+    function getNextStage(topic) {
+      return REVIEW_STAGES[topic.reviews.length] || null;
+    }
+
+    function getDueDate(topic) {
+      const stage = getNextStage(topic);
+
+      if (!stage) {
+        return null;
+      }
+
+      return addDays(topic.learnedDate, stage.days);
+    }
+
+    function topicIsDue(topic) {
+      const dueDate = getDueDate(topic);
+
+      return dueDate && dueDate <= getToday();
+    }
+
+    function getTopicStatus(topic) {
+      const dueDate = getDueDate(topic);
+
+      if (!dueDate) {
+        return "Review cycle complete";
+      }
+
+      const difference = daysBetween(getToday(), dueDate);
+
+      if (difference < 0) {
+        const overdueDays = Math.abs(difference);
+
+        return `${overdueDays} day${
+          overdueDays === 1 ? "" : "s"
+        } overdue`;
+      }
+
+      if (difference === 0) {
+        return "Due today";
+      }
+
+      return `Due in ${difference} day${
+        difference === 1 ? "" : "s"
+      }`;
+    }
+
+    function createDefaultPrompt(topic) {
+      return `Without using your notes, explain the key VCE PE knowledge and one relevant sporting example for: ${topic.name}.`;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => {
+        const characters = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          "\"": "&quot;",
+          "'": "&#039;"
+        };
+
+        return characters[character];
+      });
+    }
+
+    function showToast(message) {
+      const toast = element("toast");
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function renderApp() {
+      renderStatistics();
+      renderBadges();
+      renderReviewQueue();
+      renderTopics();
+    }
+
+    function renderStatistics() {
+      const level = Math.floor(state.points / 100) + 1;
+      const currentXp = state.points % 100;
+
+      const earnedBadges = BADGES.filter(badge =>
+        badge.test(state)
+      ).length;
+
+      element("levelValue").textContent = level;
+      element("xpLabel").textContent = `${currentXp} / 100 XP`;
+      element("pointsLabel").textContent =
+        `${state.points} points`;
+
+      element("xpBar").style.width = `${currentXp}%`;
+
+      element("levelMessage").textContent =
+        `${100 - currentXp} XP until Level ${level + 1}`;
+
+      element("streakStat").textContent = state.streak;
+      element("reviewsStat").textContent = state.totalReviews;
+      element("topicsStat").textContent = state.topics.length;
+      element("badgesStat").textContent = earnedBadges;
+    }
+
+    function renderBadges() {
+      const badgeGrid = element("badgeGrid");
+
+      badgeGrid.innerHTML = "";
+
+      BADGES.forEach(badge => {
+        const badgeElement = document.createElement("div");
+
+        badgeElement.className =
+          "badge " + (badge.test(state) ? "earned" : "");
+
+        badgeElement.innerHTML = `
+          <span>${badge.icon}</span>
+          <strong>${badge.name}</strong>
+        `;
+
+        badgeGrid.appendChild(badgeElement);
+      });
+    }
+
+    function renderReviewQueue() {
+      const dueTopics = state.topics
+        .filter(topicIsDue)
+        .sort((firstTopic, secondTopic) =>
+          getDueDate(firstTopic).localeCompare(
+            getDueDate(secondTopic)
+          )
+        );
+
+      const reviewQueue = element("reviewQueue");
+
+      reviewQueue.innerHTML = "";
+
+      element("duePill").textContent =
+        `${dueTopics.length} due`;
+
+      element("emptyQueue").style.display =
+        dueTopics.length ? "none" : "block";
+
+      dueTopics.forEach(topic => {
+        const stage = getNextStage(topic);
+        const overdue = getDueDate(topic) < getToday();
+
+        const card = document.createElement("article");
+
+        card.className = "review-card";
+
+        card.innerHTML = `
+          <div class="row">
+            <span class="review-stage">
+              ${stage.label.toUpperCase()}
+            </span>
+
+            <span class="${overdue ? "overdue" : "due"}">
+              ${getTopicStatus(topic)}
+            </span>
+          </div>
+
+          <h3>${escapeHtml(topic.name)}</h3>
+
+          <p>
+            ${escapeHtml(topic.unit)} ·
+            ${escapeHtml(topic.area)}
+          </p>
+
+          <p>
+            ${escapeHtml(
+              topic.prompt || createDefaultPrompt(topic)
+            )}
+          </p>
+
+          <div class="row">
+            <span class="reward">
+              +${stage.points} points
+            </span>
+
+            <button class="button button-primary">
+              Start retrieval
+            </button>
+          </div>
+        `;
+
+        card.querySelector("button").addEventListener(
+          "click",
+          () => openReview(topic.id)
+        );
+
+        reviewQueue.appendChild(card);
+      });
+    }
+
+    function renderTopics() {
+      const topicList = element("topicList");
+
+      topicList.innerHTML = "";
+
+      if (!state.topics.length) {
+        topicList.innerHTML = `
+          <div class="empty">
+            <div class="empty-icon">📘</div>
+            <h3>No topics yet.</h3>
+            <p>Add your first topic using the form.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      const sortedTopics = [...state.topics].sort(
+        (firstTopic, secondTopic) =>
+          secondTopic.learnedDate.localeCompare(
+            firstTopic.learnedDate
+          )
+      );
+
+      sortedTopics.forEach(topic => {
+        const card = document.createElement("article");
+
+        card.className = "topic-card";
+
+        const timeline = REVIEW_STAGES.map(
+          (stage, stageIndex) => {
+            const completed =
+              topic.reviews.length > stageIndex;
+
+            const current =
+              topic.reviews.length === stageIndex &&
+              topicIsDue(topic);
+
+            return `
+              <div class="timeline-step ${
+                completed
+                  ? "completed"
+                  : current
+                  ? "current"
+                  : ""
+              }">
+                ${completed ? "✓ " : ""}
+                ${stage.days} days
+              </div>
+            `;
+          }
+        ).join("");
+
+        card.innerHTML = `
+          <div class="row">
+            <span class="pill">
+              ${escapeHtml(topic.unit)}
+            </span>
+
+            <button class="button button-danger">
+              Delete
+            </button>
+          </div>
+
+          <h3>${escapeHtml(topic.name)}</h3>
+
+          <p>${escapeHtml(topic.area)}</p>
+
+          <div class="timeline">
+            ${timeline}
+          </div>
+
+          <div class="row">
+            <small>
+              Learned ${formatDate(topic.learnedDate)}
+            </small>
+
+            <strong>${getTopicStatus(topic)}</strong>
+          </div>
+        `;
+
+        card.querySelector("button").addEventListener(
+          "click",
+          () => {
+            const confirmed = confirm(
+              `Delete "${topic.name}"?`
+            );
+
+            if (!confirmed) {
+              return;
+            }
+
+            state.topics = state.topics.filter(
+              savedTopic => savedTopic.id !== topic.id
+            );
+
+            saveState();
+            renderApp();
+            showToast("Topic deleted");
+          }
+        );
+
+        topicList.appendChild(card);
+      });
+    }
+
+    element("learnedDate").value = getToday();
+
+    element("topicForm").addEventListener(
+      "submit",
+      event => {
+        event.preventDefault();
+
+        const newTopic = {
+          id:
+            Date.now().toString() +
+            Math.random().toString(16).slice(2),
+
+          unit: element("unit").value,
+          area: element("area").value.trim(),
+          name: element("topic").value.trim(),
+          learnedDate: element("learnedDate").value,
+          prompt: element("prompt").value.trim(),
+          reviews: []
+        };
+
+        state.topics.push(newTopic);
+
+        saveState();
+
+        event.target.reset();
+
+        element("unit").value = "Unit 3";
+        element("learnedDate").value = getToday();
+
+        renderApp();
+
+        showToast("Topic added and reviews scheduled");
+      }
+    );
+
+    function openReview(topicId) {
+      activeTopicId = topicId;
+
+      const topic = state.topics.find(
+        savedTopic => savedTopic.id === topicId
+      );
+
+      const stage = getNextStage(topic);
+
+      element("dialogStage").textContent =
+        stage.label.toUpperCase();
+
+      element("dialogTopic").textContent = topic.name;
+
+      element("dialogPrompt").textContent =
+        topic.prompt || createDefaultPrompt(topic);
+
+      element("confidence").value = 3;
+      element("confidenceText").textContent = "3 / 5";
+      element("reflection").value = "";
+
+      element("reviewDialog").showModal();
+    }
+
+    element("confidence").addEventListener(
+      "input",
+      event => {
+        element("confidenceText").textContent =
+          `${event.target.value} / 5`;
+      }
+    );
+
+    element("cancelReview").addEventListener(
+      "click",
+      () => {
+        element("reviewDialog").close();
+      }
+    );
+
+    element("completeReview").addEventListener(
+      "click",
+      () => {
+        const topic = state.topics.find(
+          savedTopic => savedTopic.id === activeTopicId
+        );
+
+        if (!topic) {
+          return;
+        }
+
+        const stage = getNextStage(topic);
+
+        if (!stage) {
+          return;
+        }
+
+        topic.reviews.push({
+          completedDate: getToday(),
+          confidence: Number(
+            element("confidence").value
+          ),
+          reflection: element("reflection").value.trim()
+        });
+
+        state.points += stage.points;
+        state.totalReviews += 1;
+
+        if (state.lastReviewDate !== getToday()) {
+          const gap = state.lastReviewDate
+            ? daysBetween(
+                state.lastReviewDate,
+                getToday()
+              )
+            : 0;
+
+          state.streak =
+            gap === 1 ? state.streak + 1 : 1;
+
+          state.lastReviewDate = getToday();
+        }
+
+        saveState();
+
+        element("reviewDialog").close();
+
+        renderApp();
+
+        showToast(
+          `Review complete! +${stage.points} points`
+        );
+      }
+    );
+
+    element("exportButton").addEventListener(
+      "click",
+      () => {
+        const backup = new Blob(
+          [JSON.stringify(state, null, 2)],
+          {
+            type: "application/json"
+          }
+        );
+
+        const downloadUrl =
+          URL.createObjectURL(backup);
+
+        const link = document.createElement("a");
+
+        link.href = downloadUrl;
+
+        link.download =
+          `vce-pe-backup-${getToday()}.json`;
+
+        link.click();
+
+        URL.revokeObjectURL(downloadUrl);
+      }
+    );
+
+    element("importButton").addEventListener(
+      "click",
+      () => {
+        element("importFile").click();
+      }
+    );
+
+    element("importFile").addEventListener(
+      "change",
+      async event => {
+        const file = event.target.files[0];
+
+        if (!file) {
+          return;
+        }
+
+        try {
+          const importedState =
+            JSON.parse(await file.text());
+
+          if (!Array.isArray(importedState.topics)) {
+            throw new Error("Invalid backup");
+          }
+
+          state = importedState;
+
+          saveState();
+          renderApp();
+
+          showToast("Backup imported");
+        } catch (error) {
+          alert("This is not a valid backup file.");
+        }
+
+        event.target.value = "";
+      }
+    );
+
+    element("resetButton").addEventListener(
+      "click",
+      () => {
+        const confirmed = confirm(
+          "Delete all topics, points, streaks and badges?"
+        );
+
+        if (!confirmed) {
+          return;
+        }
+
+        state = createEmptyState();
+
+        saveState();
+        renderApp();
+
+        showToast("All data reset");
+      }
+    );
+
+    renderApp();
+  </script>
+</body>
+</html>
